@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+azure-identity
+azure-storage-blob
+python-dotenv
+PyJWT[crypto]>=2.10,<3

@@ -1,0 +1,40 @@
+@baseUrl = http://127.0.0.1:8000
+@tenantId = f0810adb-cc95-47b3-8733-1e42bd72619d
+@frontendClientId = f50e4150-9ebe-42b8-96d3-1526cc86f709
+@apiScope = api://814aef2b-ad5d-4b93-b8b5-559c3dec14cb/my-api-scope
+
+# Example callback: register it as a SPA redirect and serve a page without MSAL.
+# This callback is not created by this HTTP file.
+@redirectUri = http://localhost:5173/auth-test.html
+@origin = http://localhost:5173
+
+# Replace these placeholders locally. Do not commit populated values.
+@authorizationCode = REPLACE_WITH_FRESH_AUTHORIZATION_CODE
+@codeVerifier = REPLACE_WITH_ORIGINAL_PKCE_VERIFIER
+@accessToken=EwB4BMl6BAAUCBUz0PacyGyQMzAdZCXlnFTa1qQAAV5IWh4JuP5A5gvcH4EfiXQ1WRG380VWqepz8BEgA2CsO3dBH3rzk7eKMt1NLK5Z09mFOrfZFva1zkOaN6jCLVHiYuk3pCaZIbzV6UFW1S8hiNRWLdqTKF8kRuI2v3sNx/rS+b3WqYjDcDw1UN+9IBMMKcFY7RWPEzpMxR3VPnrVxCivUeDI7e2S9FlVb/4nxTBrkkQhIe6UVZl+y5B7ueBj06CXRDRMBirtly0UMX0bTIasHyJgor9V+vTzvanwIK6A6IR7x6kAaQs3pO8VHRo+vqdLE1nEA9oaudd52QjdhGTvwRAHEp+WiNhjdSmFFlKSB62M1RnlWJjjpXR0X1oQZgAAEIHeaypfvzeqWo3fxyLkjahAA21M0T4CJxsJq6J6i1aCSOBbWFWvF88UKZBbLiyAyTO5RNM/chtVoGRPIxtTGO6GCTPZxaz4D0y+tWRmFpaCV4gYrelIPtHVgTEldocHbhPckbIU5ywSPnZP+AI5BKth+zIdrfMcu9bQf3i6aOIEq6dtEXwjf4k55svTVDW8DJtGN9oIyaBKms9YiIsZnafwD4leDNg1D1qKbkOBMoYbTZSanPQCIJXpN+niWfhQDxXHEm/WLmPdFsyCMtwK/1lofPYFHAjL1Li9kEaLcP1zoMq6o9ToHSn8UlNmj24Sw9kNpGOQPmpRBD47IYdXSQ5VnIaVmQvEaMyMpmQMJpCLboHEud3w0Oz2FmWlrnV+3q44lmhCXImRvn8dPP6r8ysxlV3wUFVLD0IH4swfAkb2YmBsPtyiiRrnHnS87eztZ92Z8hTRlC8125iBY+2Vq/j0gT4BuG1DIs+tzDKaIpLrn9iQXQrd1X2sK876CjQMP/w8vC4JPyYHsEmbpuK5trScwEa1SVfOaISDTnNPYZABBV8eCMlI3LZkdDhRWmceK591q7OcwIrgZy4VtTQ5Cy+wtsRKmM577yB5Mbt81My007ajBf36/wYBdfS0CZIvBlutcyZYxVZkMddBR++V4jBxxD3/Q0o1okKc6QmGbXz1WQpE5tNPzwmIAM16TiF1/hpwzg8O50hh1FyfA6EJHnj2SC9bjgsDdAkSU4UiRBdoObKZQ/Pon3A45VW1PBlFgzXNuWy6p3AdLyrsLRmF7qCb96LWub9yzds9C+4psHT/EIkJwkWYwhhVkZ6e7CH3wAuet0/ibGFWPzIwRZ+srvTzt++3//Dq05FJZ3tqV4zoEVijqWAimDqs2s/E/r2h8nuh20AQB+GF5F7/t6e5CYbyyVXFD8yah+oyokt8rrAHDndqrCSNGEobv4zuPU3gsYVtgjJkEnckWbAqRSnViQvTk60py8w4JO0ofzXbBaphDeRLwG3vQ/Xw3PJ0+y19vxqVPul1gQDDhRsWIa36x3wqkgIYo5oxrEodana/O6SjlgPjaMNCYs0garMFzN2M9ZDzeMY/3wMGIJPzQh4E/jCROn0P+cpnhPhov7xqXK8ii8hsAw==
+
+### Exchange an interactive sign-in authorization code for an API access token
+# A delegated user token requires browser sign-in before this exchange.
+# Generate a random PKCE verifier (43-128 URL-safe characters), its S256
+# challenge (base64url(SHA256(verifier)), without padding), and random state.
+# Open this URL in a browser, replacing and URL-encoding the placeholders:
+# https://login.microsoftonline.com/f0810adb-cc95-47b3-8733-1e42bd72619d/oauth2/v2.0/authorize?client_id=f50e4150-9ebe-42b8-96d3-1526cc86f709&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A5173%2Fauth-test.html&response_mode=query&scope=api%3A%2F%2F814aef2b-ad5d-4b93-b8b5-559c3dec14cb%2Fmy-api-scope&code_challenge=<S256-challenge>&code_challenge_method=S256&state=<random-state>&prompt=select_account
+# Verify the returned state matches. Set authorizationCode to the returned code
+# and codeVerifier to the original verifier. Codes are short-lived and single-use.
+# Form values must be URL-encoded; encode the code if it contains special characters.
+# @name entraToken
+POST https://login.microsoftonline.com/{{tenantId}}/oauth2/v2.0/token
+Content-Type: application/x-www-form-urlencoded
+Origin: {{origin}}
+
+client_id={{frontendClientId}}&grant_type=authorization_code&code={{authorizationCode}}&redirect_uri={{redirectUri}}&code_verifier={{codeVerifier}}&scope={{apiScope}}
+
+### List blobs with a backend API access token
+# Set accessToken to the token response's access_token, not its id_token.
+GET {{baseUrl}}/api/blobs
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Missing token should return 401 Unauthorized
+GET {{baseUrl}}/api/blobs
+Accept: application/json
